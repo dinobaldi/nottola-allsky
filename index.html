@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nottola all-sky</title>
+<style>
+  :root { --bg:#07090d; --fg:#d9dee7; --dim:#7d8796; --line:#1c2230; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-weight:600; font-size:20px; margin:0 0 2px; letter-spacing:.02em; }
+  h2 { font-weight:500; font-size:15px; color:var(--dim); margin:32px 0 10px; }
+  .sub { color:var(--dim); font-size:13px; margin:0 0 20px; }
+  img, video { display:block; width:100%; max-width:800px; aspect-ratio:1; margin:0 auto; border-radius:50%; background:#000; }
+  .griglia { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .griglia video { border-radius:12px; }
+  @media (max-width:600px) { .griglia { grid-template-columns:1fr; } }
+  a { color:#9cc3ff; text-decoration:none; } a:hover { text-decoration:underline; }
+  .testa { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0 0 18px; font-size:13px; color:var(--dim); }
+  .testa b { color:var(--fg); font-weight:600; font-size:14px; }
+  .link { margin:8px 0 0; font-size:13px; }
+  .comandi { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:8px 0 0; font-size:13px; color:var(--dim); }
+  .comandi button { background:#121826; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 10px; font:inherit; cursor:pointer; min-width:38px; }
+  .comandi button:hover { border-color:#3a4660; } .comandi button.on { border-color:#9cc3ff; color:#9cc3ff; }
+  .comandi .fot { margin-left:auto; font-variant-numeric:tabular-nums; }
+  .sat { display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:16px; align-items:start; margin:22px auto 0; max-width:800px; }
+  .sat img { border-radius:10px; aspect-ratio:600/460; height:auto; max-width:420px; }
+  .sat p { margin:0 0 8px; font-size:13px; color:var(--dim); }
+  .sat b { color:var(--fg); font-weight:500; }
+  @media (max-width:600px) { .sat { grid-template-columns:1fr; } }
+  footer { margin-top:36px; padding-top:12px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="testa">
+    <span><b>Dino Baldi</b> · project <a href="https://dinobaldi.github.io/nottola/">Nottola</a></span>
+    <span><a href="https://github.com/dinobaldi">github.com/dinobaldi</a> · anche <a href="https://github.com/dinobaldi/labellula">Labellula</a></span>
+  </div>
+  <h1>Nottola all-sky</h1>
+  <p class="sub">Il cielo sopra la terrazza, solo sopra i 22° di altezza. <span id="agg">…</span></p>
+  <img id="ultima" src="ultima.jpg" alt="Ultima immagine del cielo">
+  <div class="sat">
+    <img id="satellite" src="satellite.jpg" alt="Nuvole e nebbia dal satellite sopra la pianura padana occidentale" width="600" height="460">
+    <div>
+      <p><b>Lo stesso cielo visto dal satellite.</b> Meteosat di terza generazione (EUMETSAT), aggiornato ogni 10 minuti; il cerchio giallo è la zona della terrazza.</p>
+      <p>Di notte: le luci gialle sono le città, l'azzurro è nebbia o nuvole basse, il grigio-bianco nuvole alte. Di giorno: colori veri.</p>
+      <p>Se il satellite mostra azzurro sul cerchio e la camera vede un cielo lattiginoso senza stelle, è nebbia: l'osservazione è persa, non la camera.</p>
+      <p><a href="https://view.eumetsat.int/productviewer?v=mtg_fd:rgb_geocolour">Apri EUMETView</a></p>
+    </div>
+  </div>
+  <div class="griglia">
+    <div><h2>Ultima notte <span id="dn"></span></h2><video src="notte.mp4" controls muted loop playsinline preload="metadata"></video><div class="comandi" data-v="notte"><button data-a="-10" title="10 fotogrammi indietro">«</button><button data-a="-1" title="Fotogramma precedente (←)">‹</button><button data-a="p" title="Play / pausa (spazio)">▶</button><button data-a="1" title="Fotogramma successivo (→)">›</button><button data-a="10" title="10 fotogrammi avanti">»</button><button data-a="r" title="Velocità">1×</button><span class="fot">–</span></div><p class="link"><a href="notte.mp4">Apri il timelapse della notte (mp4)</a></p></div>
+    <div><h2>Ultimo giorno <span id="dg"></span></h2><video src="giorno.mp4" controls muted loop playsinline preload="metadata"></video><div class="comandi" data-v="giorno"><button data-a="-10" title="10 fotogrammi indietro">«</button><button data-a="-1" title="Fotogramma precedente (←)">‹</button><button data-a="p" title="Play / pausa (spazio)">▶</button><button data-a="1" title="Fotogramma successivo (→)">›</button><button data-a="10" title="10 fotogrammi avanti">»</button><button data-a="r" title="Velocità">1×</button><span class="fot">–</span></div><p class="link"><a href="giorno.mp4">Apri il timelapse del giorno (mp4)</a></p></div>
+  </div>
+  <footer>Raspberry Pi 4 + HQ camera fisheye, <a href="https://github.com/aaronwmorris/indi-allsky">indi-allsky</a>. Aggiornamento ogni 10 minuti; i timelapse una volta al giorno.</footer>
+</main>
+<script>
+  const d = s => s ? s.slice(6,8) + "/" + s.slice(4,6) + "/" + s.slice(0,4) : "";
+  async function aggiorna() {
+    try {
+      const s = await (await fetch("stato.json?" + Date.now(), {cache:"no-store"})).json();
+      const t = new Date(s.aggiornato);
+      document.getElementById("agg").textContent = "Aggiornata il " + t.toLocaleString("it-IT", {dateStyle:"short", timeStyle:"short"}) + ".";
+      document.getElementById("dn").textContent = d(s.notte);
+      document.getElementById("dg").textContent = d(s.giorno);
+      document.getElementById("ultima").src = "ultima.jpg?" + t.getTime();
+      document.getElementById("satellite").src = "satellite.jpg?" + t.getTime();
+    } catch (e) {}
+  }
+  aggiorna(); setInterval(aggiorna, 120000);
+
+  // comandi timelapse: pausa, fotogramma per fotogramma, velocità (i timelapse sono a 25 fps)
+  const FPS = 25, VEL = [1, 0.5, 0.25, 0.1];
+  let attivo = null;
+  document.querySelectorAll(".comandi").forEach(c => {
+    const v = c.previousElementSibling, fot = c.querySelector(".fot"), play = c.querySelector('[data-a="p"]'), vel = c.querySelector('[data-a="r"]');
+    const n = () => Math.floor(v.currentTime * FPS + 1e-3);
+    const mostra = () => {
+      play.textContent = v.paused ? "▶" : "❚❚";
+      fot.textContent = isFinite(v.duration) ? `fotogramma ${n() + 1} / ${Math.round(v.duration * FPS)}` : "–";
+    };
+    const vai = k => { v.pause(); const t = (n() + k + 0.5) / FPS; v.currentTime = Math.min(Math.max(t, 0.5 / FPS), v.duration - 0.5 / FPS); };
+    c.addEventListener("click", e => {
+      const a = e.target.dataset.a; if (!a) return; attivo = v;
+      if (a === "p") v.paused ? v.play() : v.pause();
+      else if (a === "r") { v.playbackRate = VEL[(VEL.indexOf(v.playbackRate) + 1) % VEL.length]; vel.textContent = v.playbackRate + "×"; vel.classList.toggle("on", v.playbackRate !== 1); }
+      else vai(+a);
+    });
+    ["play", "pause", "seeked", "timeupdate", "loadedmetadata"].forEach(ev => v.addEventListener(ev, mostra));
+    v.addEventListener("pointerdown", () => attivo = v);
+    v.vai = vai;
+  });
+  document.addEventListener("keydown", e => {
+    if (!attivo || e.target.closest?.("input,textarea,select")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); attivo.vai((e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 10 : 1)); }
+    else if (e.key === " ") { e.preventDefault(); attivo.paused ? attivo.play() : attivo.pause(); }
+  });
+</script>
+</body>
+</html>
